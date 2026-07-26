@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahakari Society — Loan Repayment Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark">SS</span>
+      <div class="brand-text">
+        <h1>Sahakari Society</h1>
+        <p>Loan Repayment Register</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="register" role="tab" aria-selected="true">Register</button>
+      <button class="tab-btn" data-tab="detail" role="tab" aria-selected="false">Member Passbook</button>
+      <button class="tab-btn" data-tab="assistant" role="tab" aria-selected="false">Ask the Register</button>
+    </nav>
+  </div>
+</header>
+
+<main class="app-main">
+
+  <!-- ===================== TASK 2 — REGISTER LIST ===================== -->
+  <section id="tab-register" class="tab-panel active">
+    <div class="panel-toolbar">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Search by name, member ID or entry ID…" autocomplete="off">
+      </div>
+      <div class="filter-wrap">
+        <label for="statusFilter">Status</label>
+        <select id="statusFilter">
+          <option value="all">All</option>
+          <option value="Overdue">Overdue</option>
+          <option value="Active">Active</option>
+          <option value="Closed">Closed</option>
+        </select>
+      </div>
+      <div class="result-count" id="resultCount" aria-live="polite">Loading…</div>
+    </div>
+
+    <div id="registerState" class="state-banner" hidden></div>
+
+    <div class="table-scroll">
+      <table class="ledger-table" id="ledgerTable">
+        <thead>
+          <tr>
+            <th>Entry</th>
+            <th>Member</th>
+            <th>Loan Amt</th>
+            <th>Repaid</th>
+            <th>Balance</th>
+            <th>Due Date</th>
+            <th>Overdue By</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="ledgerBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== TASK 3 — DETAIL / PASSBOOK ===================== -->
+  <section id="tab-detail" class="tab-panel">
+    <div id="detailEmpty" class="empty-state">
+      <p>Pick an entry from the Register tab to open its passbook here.</p>
+    </div>
+    <div id="detailContent" class="passbook" hidden></div>
+  </section>
+
+  <!-- ===================== TASK 4 — ASSISTANT ===================== -->
+  <section id="tab-assistant" class="tab-panel">
+    <div class="assistant-wrap">
+      <div class="assistant-intro">
+        <h2>Ask the Register</h2>
+        <p>Type a question in plain words. This assistant can answer about one member's balance, overdue accounts, how many days a loan is overdue, a member's risk level, and the totals collected.</p>
+        <ul class="sample-qs">
+          <li>"What is the balance for Sunita Patil?"</li>
+          <li>"Which accounts are overdue?"</li>
+          <li>"How many days overdue is MEM-005?"</li>
+          <li>"What is the risk level for Ganesh Kadam?"</li>
+          <li>"How much has been repaid in total?"</li>
+        </ul>
+      </div>
+      <div class="chat-panel">
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+        <form id="chatForm" class="chat-form">
+          <input type="text" id="chatInput" placeholder="Ask a question…" autocomplete="off">
+          <button type="submit">Ask</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <p>Cooperative Society Loan Repayment Register — SIH 2026 Practical Assessment · Data is local to this browser tab.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+/* =========================================================
+   Design tokens — "cooperative society ledger" system
+   Paper, ink, a rubber-stamp accent for status, brass rule lines.
+   ========================================================= */
+:root {
+  --paper:        #F6F1E4;
+  --paper-raised: #FFFDF7;
+  --ink:          #1F2A44;
+  --ink-soft:     #4C5876;
+  --line:         #C9BFA8;
+  --brass:        #B8860B;
+  --rust:         #B33A3A;   /* overdue stamp */
+  --green:        #3F6B4F;   /* closed / low risk */
+  --amber:        #9C6B14;   /* medium risk */
+
+  --font-display: 'Roboto Slab', serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'IBM Plex Mono', monospace;
+
+  --radius: 3px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* subtle paper texture via layered gradients */
+body {
+  background-image:
+    repeating-linear-gradient(180deg, rgba(31,42,68,0.035) 0px, rgba(31,42,68,0.035) 1px, transparent 1px, transparent 28px);
+}
+
+/* ---------------- Header ---------------- */
+.app-header {
+  background: var(--ink);
+  color: var(--paper-raised);
+  border-bottom: 4px double var(--brass);
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  background: var(--brass);
+  color: var(--ink);
+  width: 42px; height: 42px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+.brand-text h1 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  margin: 0;
+  font-weight: 700;
+}
+.brand-text p {
+  margin: 0;
+  font-size: 12px;
+  color: #C9CFE0;
+  letter-spacing: 0.4px;
+}
+
+.tabs { display: flex; gap: 4px; }
+.tab-btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13.5px;
+  background: transparent;
+  border: 1px solid rgba(246,241,228,0.25);
+  color: #D9DEEC;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.tab-btn:hover { background: rgba(246,241,228,0.1); }
+.tab-btn.active {
+  background: var(--paper-raised);
+  color: var(--ink);
+  border-color: var(--paper-raised);
+}
+
+/* ---------------- Layout ---------------- */
+.app-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+  min-height: 60vh;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.app-footer {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  padding: 18px 24px 30px;
+}
+
+/* ---------------- Task 2: Register toolbar ---------------- */
+.panel-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.search-wrap { flex: 1 1 280px; }
+#searchInput {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+#searchInput:focus, #chatInput:focus, #statusFilter:focus {
+  outline: 2px solid var(--brass);
+  outline-offset: 1px;
+}
+.filter-wrap { display: flex; align-items: center; gap: 8px; }
+.filter-wrap label { font-size: 12.5px; color: var(--ink-soft); font-weight: 600; }
+#statusFilter {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.result-count {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  padding: 6px 10px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+.state-banner {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+}
+.state-banner.error { border-color: var(--rust); color: var(--rust); }
+
+/* ---------------- Ledger table ---------------- */
+.table-scroll {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  overflow-x: auto;
+}
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.ledger-table thead th {
+  text-align: left;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ink-soft);
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--ink);
+  position: sticky;
+  top: 0;
+  background: var(--paper-raised);
+}
+.ledger-table tbody tr {
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.ledger-table tbody tr:hover { background: rgba(184,134,11,0.08); }
+.ledger-table td {
+  padding: 9px 12px;
+  vertical-align: middle;
+}
+.ledger-table td.num, .ledger-table th.num { font-family: var(--font-mono); }
+.mono { font-family: var(--font-mono); }
+.member-name { font-weight: 600; }
+.member-id { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); }
+.missing { color: var(--ink-soft); font-style: italic; }
+
+/* status stamp */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 2px;
+  border: 1.5px solid currentColor;
+  transform: rotate(-2deg);
+}
+.stamp-overdue { color: var(--rust); }
+.stamp-active  { color: var(--brass); }
+.stamp-closed  { color: var(--green); }
+
+.empty-row td {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* ---------------- Task 3: Passbook / detail ---------------- */
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--ink-soft);
+  background: var(--paper-raised);
+}
+.passbook {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0;
+  overflow: hidden;
+}
+.passbook-head {
+  background: var(--ink);
+  color: var(--paper-raised);
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.passbook-head h2 {
+  font-family: var(--font-display);
+  margin: 0 0 2px;
+  font-size: 20px;
+}
+.passbook-head .sub { font-size: 12.5px; color: #C9CFE0; font-family: var(--font-mono); }
+
+.balance-hero {
+  padding: 22px 24px;
+  border-bottom: 1px dashed var(--line);
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.balance-hero .figure-block .label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.balance-hero .figure-block .value {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.balance-hero .figure-block.primary .value { color: var(--rust); }
+.balance-hero .figure-block .value.small { font-size: 20px; }
+
+.passbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0;
+}
+.passbook-grid .cell {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+.passbook-grid .cell .label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.passbook-grid .cell .value {
+  font-family: var(--font-mono);
+  font-size: 15.5px;
+}
+
+/* ---------------- Task 4: Assistant ---------------- */
+.assistant-wrap {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+@media (max-width: 760px) {
+  .assistant-wrap { grid-template-columns: 1fr; }
+}
+.assistant-intro {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.assistant-intro h2 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  margin-top: 0;
+}
+.assistant-intro p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
+.sample-qs {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.sample-qs li {
+  padding: 6px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.chat-panel {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+}
+.chat-log {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 480px;
+}
+.chat-msg {
+  max-width: 80%;
+  padding: 9px 13px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.chat-msg.user {
+  align-self: flex-end;
+  background: var(--ink);
+  color: var(--paper-raised);
+}
+.chat-msg.bot {
+  align-self: flex-start;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.chat-msg.bot.unknown { border-color: var(--rust); color: var(--rust); }
+.chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+#chatInput {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+}
+.chat-form button {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  background: var(--brass);
+  color: var(--ink);
+  border: none;
+  padding: 0 18px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.chat-form button:hover { background: #a37907; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
